@@ -1,175 +1,39 @@
-# how to set outer border for flutter datatable
+# Flutter DataGrid Border Customization
 
-The Syncfusion Flutter DataTable widget provides support to set the border i.e grid lines by using following properties,
 
-•	SfDataGrid.gridLinesVisibility: To set the grid lines for the cells other than header and stacked header cells.
+This repository contains a sample that demonstrates how to set vertical and horizontal grid lines in Syncfusion® DataGrid package.
 
-•	SfDataGrid.headerGridLinesVisibility: To set the grid lines of header and stacked header cells.
 
-## Set grid lines for data cells
+## Syncfusion® controls:
 
-By default, DataGrid shows horizontal grid lines. The following example shows how to set vertical and horizontal grid lines. 
 
-```xml
-@override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Syncfusion Flutter DataGrid'),
-      ),
-      body: SfDataGrid(
-        source: employeeDataSource,
-        gridLinesVisibility: GridLinesVisibility.both,
-        headerGridLinesVisibility: GridLinesVisibility.both,
-        columnWidthMode: ColumnWidthMode.fill,
-        columns: <GridColumn>[
-          GridColumn(
-              columnName: 'id',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'ID',
-                  ))),
-         GridColumn(
-              columnName: 'name',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text('Name'))),
-          GridColumn(
-              columnName: 'designation',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'Designation',
-                    overflow: TextOverflow.ellipsis,
-                  ))),
-          GridColumn(
-              columnName: 'salary',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text('Salary'))),
-        ],
-      ),
-    );
-  }
-```
-<img alt="data cells grid lines "  src="https://www.syncfusion.com/uploads/user/kb/flut/flut-4299/flut-4299_img1.png" width="300" height="400" />
-## Set grid lines for header cells
+This project used the following Syncfusion® widget(s):
+* [DataGrid](https://www.syncfusion.com/flutter-widgets/flutter-datagrid)
 
-By default, DataGrid shows horizontal grid lines. The following example shows how to set vertical and horizontal grid lines to header cells. 
-```xml
-@override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Syncfusion Flutter DataGrid'),
-      ),
-      body: SfDataGrid(
-        source: employeeDataSource,
-        gridLinesVisibility: GridLinesVisibility.both,
-        headerGridLinesVisibility: GridLinesVisibility.both,
-        columnWidthMode: ColumnWidthMode.fill,
-        columns: <GridColumn>[
-          GridTextColumn(
-              columnName: 'id',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'ID',
-                  ))),
-          GridTextColumn(
-              columnName: 'name',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text('Name'))),
-          GridTextColumn(
-              columnName: 'designation',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'Designation',
-                    overflow: TextOverflow.ellipsis,
-                  ))),
-          GridTextColumn(
-              columnName: 'salary',
-              label: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  alignment: Alignment.center,
-                  child: Text('Salary'))),
-        ],
-      ),
-    );
-  }
-```
- <img alt="header cells grid lines "  src="https://www.syncfusion.com/uploads/user/kb/flut/flut-4299/flut-4299_img2.jpeg" width="300" height="400" />
 
-## Set outer border for DataGrid
+## Supported platforms
 
-By default, the top and bottom border for datagrid will be shown. To show another border i.e. left and right, you can wrap the SfDataGrid inside the Container and set the required borders for container.
 
-```xml
-@override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Syncfusion Flutter DataGrid'),
-      ),
-      body: Container(
-        decoration: BoxDecoration(
-            border: Border(
-                right:
-                    BorderSide(width: 1, color: Color.fromRGBO(0, 0, 0, 0.26)),
-                bottom:
-                    BorderSide(width: 1, color: Color.fromRGBO(0, 0, 0, 0.26)),
-                left: BorderSide(
-                    width: 1, color: Color.fromRGBO(0, 0, 0, 0.26)))),        
-     child: SfDataGrid(
-          source: employeeDataSource,
-          columnWidthMode: ColumnWidthMode.fill,
-          columns: <GridColumn>[
-            GridTextColumn(
-                columnName: 'id',
-                label: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0),
-                    alignment: Alignment.center,
-                    child: Text(
-                      'ID',
-                    ))),
-            GridTextColumn(
-                columnName: 'name',
-                label: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0),
-                    alignment: Alignment.center,
-                    child: Text('Name'))),
-            GridTextColumn(
-                columnName: 'designation',
-                label: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0),
-                    alignment: Alignment.center,
-                    child: Text(
-                      'Designation',
-                      overflow: TextOverflow.ellipsis,
-                    ))),
-            GridTextColumn(
-                columnName: 'salary',
-                label: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16.0),
-                    alignment: Alignment.center,
-                    child: Text('Salary'))),
-          ],
-        ),
-      ),
-    );
-  }
-```
-<img alt="Datatable outer border "  src="https://www.syncfusion.com/uploads/user/kb/flut/flut-4299/flut-4299_img3.png" width="300" height="400" />
- 
-**[View document in Syncfusion Flutter Knowledge base](https://www.syncfusion.com/kb/12522/how-to-set-border-for-flutter-datatable-sfdatagrid)**
+Refer to the following link to know about the supported platform - [Platforms](https://help.syncfusion.com/flutter/system-requirements#supported-platforms)
 
+
+## Requirements to run the sample
+
+
+Refer to the following link to know about system requirements - [System Requirements](https://help.syncfusion.com/flutter/system-requirements)
+
+
+## How to run the sample
+
+
+1. Clone the sample and open it in preferred IDE.
+2. Run the application.
+
+
+*Note: If you download the sample using the "Download ZIP" option, right-click it, select Properties, and then select Unblock.*
+
+
+## License
+
+
+Syncfusion® has no liability for any damage or consequence that may arise by using or viewing the samples. The samples are for demonstrative purposes, and if you choose to use or access the samples, you agree to not hold Syncfusion® liable, in any form, for any damage that is related to use, for accessing, or viewing the samples. By accessing, viewing, or seeing the samples, you acknowledge and agree Syncfusion®’s samples will not allow you seek injunctive relief in any form for any claim related to the sample. If you do not agree to this, do not view, access, utilize, or otherwise do anything with Syncfusion®’s samples.
